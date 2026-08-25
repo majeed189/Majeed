@@ -1,0 +1,10 @@
+{
+  "name": "تجهيزات الزواج 💍",
+  "short_name": "زواجنا",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#d4af37",
+  "icons": []
+}
+
