@@ -1,466 +1,802 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تجهيزات الزواج 💍</title>
-    <style>
-        :root {
-            --primary: #d4af37;
-            --primary-dark: #aa8c2c;
-            --bg: #0f1115;
-            --card-bg: #1a1d24;
-            --text: #f3f4f6;
-            --text-muted: #9ca3af;
-            --danger: #ef4444;
-            --success: #10b981;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .container {
-            width: 100%;
-            max-width: 480px;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        h1, h2, h3 {
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .hidden { display: none !important; }
-        
-        /* شاشة الدخول */
-        .login-box {
-            text-align: center;
-            padding: 20px 0;
-        }
-        .pin-inputs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-        }
-        .pin-input {
-            width: 50px;
-            height: 55px;
-            font-size: 24px;
-            text-align: center;
-            background: #252830;
-            border: 2px solid rgba(212, 175, 55, 0.3);
-            border-radius: 12px;
-            color: white;
-            outline: none;
-        }
-        .pin-input:focus {
-            border-color: var(--primary);
-        }
-        .btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #000;
-            font-weight: bold;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 12px;
-            width: 100%;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn:active { transform: scale(0.98); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زواجنا 💍</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
 
-        /* الداشبورد */
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 15px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .stat-card {
-            background: #252830;
-            padding: 12px;
-            border-radius: 14px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-        .stat-card span {
-            display: block;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-        .stat-card strong {
-            font-size: 18px;
-            color: var(--primary);
-        }
-        .progress-container {
-            background: #252830;
-            border-radius: 12px;
-            height: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .progress-bar {
-            background: var(--primary);
-            height: 100%;
-            width: 0%;
-            transition: width 0.4s ease;
-        }
-        
-        /* إضافة مهمة */
-        .form-group {
-            margin-bottom: 12px;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            background: #252830;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 10px;
-            color: white;
-            font-size: 14px;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--primary);
-        }
-        
-        /* الفلاتر */
-        .filters {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-        .filter-chip {
-            background: #252830;
-            border: 1px solid rgba(255,255,255,0.1);
-            color: var(--text-muted);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-        .filter-chip.active {
-            background: var(--primary);
-            color: #000;
-            font-weight: bold;
-            border-color: var(--primary);
-        }
+:root {
+  --bg: #f8f6f2;
+  --card: #ffffff;
+  --ink: #221f26;
+  --muted: #847d8f;
+  --accent: #9333ea;
+  --accent-light: #f3e8ff;
+  --accent-dark: #7e22ce;
+  --line: #eee9f2;
+  --good: #16a34a;
+  --shadow: 0 10px 30px rgba(34, 31, 38, 0.05);
+  --font-main: 'Cairo', 'Tajawal', sans-serif;
+  --font-title: 'Amiri', serif;
+}
 
-        /* قائمة المهام */
-        .tasks-list {
-            max-height: 300px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .task-item {
-            background: #252830;
-            padding: 14px;
-            border-radius: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-right: 4px solid var(--primary);
-        }
-        .task-item.completed {
-            opacity: 0.6;
-            border-right-color: var(--success);
-        }
-        .task-info h4 {
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-        .task-info.completed h4 {
-            text-decoration: line-through;
-        }
-        .task-meta {
-            font-size: 11px;
-            color: var(--text-muted);
-            display: flex;
-            gap: 10px;
-            margin-top: 4px;
-        }
-        .task-actions {
-            display: flex;
-            gap: 8px;
-        }
-        .action-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            padding: 4px;
-        }
-        .logout-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 14px;
-            cursor: pointer;
-        }
-    </style>
+html.dark {
+  --bg: #121017;
+  --card: #1c1822;
+  --ink: #f5f2f8;
+  --muted: #a39cae;
+  --accent: #a855f7;
+  --accent-light: rgba(168, 85, 247, 0.15);
+  --accent-dark: #c084fc;
+  --line: #2e2838;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-main);
+  transition: background 0.3s, color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+.app {
+  width: min(940px, 100%);
+  margin: auto;
+  padding: 20px 16px 100px;
+}
+
+/* شاشة تسجيل الدخول وكلمة السر */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 30px;
+  width: min(420px, 100%);
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.login-card h2 {
+  font-family: var(--font-title);
+  margin-top: 10px;
+  font-size: 26px;
+}
+.users-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.user-btn {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 10px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.user-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+.user-btn span.avatar { font-size: 32px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logoMark {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+}
+
+.logo h1 {
+  font-family: var(--font-title);
+  font-size: 22px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.logo p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e1829, #3b2854);
+  color: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 35px rgba(59, 40, 84, 0.25);
+}
+
+.hero small { opacity: 0.75; font-size: 12px; font-weight: 600; }
+.hero h2 { font-family: var(--font-title); margin: 6px 0 6px; font-size: 26px; font-weight: 700; }
+.hero p { margin: 0; opacity: 0.85; font-size: 13px; line-height: 1.6; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card b {
+  display: block;
+  font-size: 26px;
+  font-family: var(--font-title);
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.stat-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+.progress-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #c084fc);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.actions-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn {
+  border-radius: 14px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.25);
+  flex: 1;
+}
+.btn.alt {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.category-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.category-card:hover { border-color: var(--accent); }
+
+.category-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.category-title { font-weight: 700; font-size: 15px; }
+.category-pct { font-weight: 800; color: var(--accent); font-size: 14px; }
+.category-submeta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+
+.tasks-container { display: grid; gap: 12px; }
+
+.task-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.task-card.done { opacity: 0.75; }
+
+.checkbox-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--muted);
+  background: var(--card);
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+.done .checkbox-btn { background: var(--good); border-color: var(--good); color: white; }
+.done .checkbox-btn::after { content: "✓"; font-weight: 800; font-size: 14px; }
+
+.task-content { flex: 1; min-width: 0; }
+.task-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.done .task-title span { text-decoration: line-through; color: var(--muted); }
+
+.status-badge { font-size: 10px; padding: 3px 8px; border-radius: 99px; font-weight: 600; }
+.status-badge.full { background: #dcfce7; color: #166534; }
+.status-badge.deposit { background: #fef3c7; color: #92400e; }
+.status-badge.none { background: #f3f4f6; color: #4b5563; }
+
+.task-meta { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.task-money { margin-top: 10px; background: var(--accent-light); border-radius: 12px; padding: 10px 12px; font-size: 11px; }
+.money-row { display: flex; justify-content: space-between; margin: 3px 0; }
+.money-row b { color: var(--accent-dark); }
+
+.cat-badge { font-size: 10px; background: var(--accent-light); color: var(--accent-dark); border-radius: 99px; padding: 4px 10px; font-weight: 600; }
+.empty-state { background: var(--card); border: 2px dashed var(--line); border-radius: 20px; text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; align-items: flex-end; z-index: 50; padding: 10px; }
+.overlay.show { display: flex; }
+.sheet { background: var(--card); color: var(--ink); width: min(600px, 100%); margin: auto; border-radius: 28px; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.sheet h2 { margin: 0 0 16px; font-family: var(--font-title); font-size: 22px; }
+
+.field { margin-bottom: 14px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; outline: none; background: var(--bg); color: var(--ink); font-size: 14px; }
+.row-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.payment-box { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 10px; }
+.payment-modes { display: flex; gap: 8px; }
+.payment-modes label { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 600; background: var(--card); cursor: pointer; }
+.payment-modes input { display: none; }
+.payment-modes label:has(input:checked) { border-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- شاشة تسجيل الدخول بالرمز -->
-        <div id="loginScreen" class="login-box">
-            <h2>💍 زواجنا</h2>
-            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">أدخل رمز الجهاز الخاص بك للدخول</p>
-            <div class="pin-inputs">
-                <input type="password" maxlength="1" class="pin-input" autofocus>
-                <input type="password" maxlength="1" class="pin-input">
-                <input type="password" maxlength="1" class="pin-input">
-                <input type="password" maxlength="1" class="pin-input">
-            </div>
-            <button class="btn" onclick="checkPin()">دخول آمن</button>
-            <p id="pinError" style="color: var(--danger); font-size: 12px; margin-top: 10px;" class="hidden">الرمز غير صحيح! (الرمز الافتراضي: 1234)</p>
-        </div>
+<!-- شاشة اختيار المستخدم -->
+<div id="loginScreen" class="login-screen" style="display: none;">
+  <div class="login-card">
+    <div class="logoMark" style="margin: 0 auto 16px; width: 64px; height: 64px; font-size: 32px;">💍</div>
+    <h2>مرحباً بكم في زواجنا</h2>
+    <p style="color: var(--muted); font-size: 13px; margin-top: 6px;">اختر حسابك الخاص للدخول بسريّة تامة</p>
+    
+    <div class="users-grid">
+      <button class="user-btn" onclick="promptLogin('groom')">
+        <span class="avatar">🤵‍♂️</span>
+        <span>العريس</span>
+      </button>
+      <button class="user-btn" onclick="promptLogin('bride')">
+        <span class="avatar">👰‍♀️</span>
+        <span>العروسة</span>
+      </button>
+    </div>
+  </div>
+</div>
 
-        <!-- لوحة التحكم (Dashboard) -->
-        <div id="dashboardScreen" class="hidden">
-            <div class="dashboard-header">
-                <div>
-                    <h3 style="margin: 0; text-align: right;">تجهيزات الزواج 💍</h3>
-                    <span style="font-size: 11px; color: var(--success);">● تخزين محلي وآمن 100%</span>
-                </div>
-                <button class="logout-btn" onclick="logout()">خروج 🔒</button>
-            </div>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logoMark" id="headerAvatar">💍</div>
+      <div>
+        <h1 id="headerTitle">زواجنا</h1>
+        <p id="headerSubtitle">لوحة التجهيز والإدارة</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الداكن">🌙</button>
+      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+    </div>
+  </header>
 
-            <!-- الإحصائيات -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span>الإجمالي</span>
-                    <strong id="totalTasks">0</strong>
-                </div>
-                <div class="stat-card">
-                    <span>المنجز</span>
-                    <strong id="completedTasks" style="color: var(--success);">0</strong>
-                </div>
-                <div class="stat-card">
-                    <span>المتبقي</span>
-                    <strong id="pendingTasks" style="color: var(--danger);">0</strong>
-                </div>
-            </div>
+  <section class="hero">
+    <small>التخطيط والمتابعة</small>
+    <h2>كل خطوة تقربكم لليلتكم السعيدة 🤍</h2>
+    <p>نظموا القاعات، الضيافة، التجهيزات، والمصاريف بكل سهولة وبشكل مستقل تماماً.</p>
+  </section>
 
-            <!-- شريط التقدم -->
-            <div class="progress-container">
-                <div id="progressBar" class="progress-bar"></div>
-            </div>
+  <div class="stats-grid">
+    <div class="stat-card"><b id="statTotal">0</b><span>إجمالي التجهيزات</span></div>
+    <div class="stat-card"><b id="statDone">0</b><span>المكتملة</span></div>
+    <div class="stat-card"><b id="statLeft">0</b><span>المتبقية</span></div>
+  </div>
 
-            <!-- نموذج إضافة مهمة -->
-            <div style="background: #252830; padding: 12px; border-radius: 14px; margin-bottom: 15px;">
-                <h4 style="font-size: 13px; color: var(--primary); margin-bottom: 8px;">إضافة مهمة جديدة ✨</h4>
-                <div class="form-group" style="margin-bottom: 8px;">
-                    <input type="text" id="taskTitle" placeholder="اسم المهمة (مثلاً: حجز قاعة ليلة الأربعاء)">
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-                    <select id="taskCategory">
-                        <option value="القاعة">🏰 القاعة</option>
-                        <option value="الملابس">👗 الملابس</option>
-                        <option value="التصوير">📸 التصوير</option>
-                        <option value="السفر">✈️ السفر</option>
-                        <option value="البيت">🏡 البيت</option>
-                        <option value="الدعوات">💌 الدعوات</option>
-                        <option value="أخرى">📌 أخرى</option>
-                    </select>
-                    <input type="date" id="taskDate">
-                </div>
-                <div class="form-group" style="margin-bottom: 8px;">
-                    <textarea id="taskNotes" placeholder="ملاحظات إضافية..." rows="1"></textarea>
-                </div>
-                <button class="btn" onclick="addTask()">إضافة المهمة بضغطة</button>
-            </div>
+  <div class="progress-box">
+    <div class="progress-header">
+      <span>نسبة الإنجاز العامة</span>
+      <span id="overallPctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="overallFill" class="progress-fill"></div>
+    </div>
+  </div>
 
-            <!-- الفلاتر -->
-            <div class="filters" id="filterContainer">
-                <div class="filter-chip active" onclick="setFilter('الكل', this)">الكل</div>
-                <div class="filter-chip" onclick="setFilter('القاعة', this)">القاعة</div>
-                <div class="filter-chip" onclick="setFilter('الملابس', this)">الملابس</div>
-                <div class="filter-chip" onclick="setFilter('التصوير', this)">التصوير</div>
-                <div class="filter-chip" onclick="setFilter('السفر', this)">السفر</div>
-                <div class="filter-chip" onclick="setFilter('البيت', this)">البيت</div>
-                <div class="filter-chip" onclick="setFilter('الدعوات', this)">الدعوات</div>
-            </div>
+  <div class="progress-box">
+    <div class="progress-header">
+      <span>الميزانية والمصاريف</span>
+      <span id="moneyPctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="moneyFill" class="progress-fill" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+    </div>
+    <div id="moneyDetails" style="font-size: 11px; color: var(--muted); margin-top: 8px;">لم تُسجل مبالغ مالية بعد.</div>
+  </div>
 
-            <!-- قائمة المهام -->
-            <div class="tasks-list" id="tasksList">
-                <!-- يتم تعبئتها ديناميكياً -->
-            </div>
-        </div>
+  <div class="actions-bar">
+    <button class="btn" onclick="openAddModal()">+ إضافة تجهيز جديد</button>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:24px 4px 12px;">
+    <h3 style="margin:0; font-family:var(--font-title); font-size:18px;">التصنيفات والأقسام</h3>
+  </div>
+  <div id="categoriesGrid" class="categories-grid"></div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:24px 4px 12px;">
+    <h3 style="margin:0; font-family:var(--font-title); font-size:18px;">تفاصيل التجهيزات</h3>
+    <span id="filterLabel" style="font-size:11px; color:var(--accent); font-weight:700;">الكل</span>
+  </div>
+  
+  <div id="filterPills" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px;"></div>
+  <div id="tasksContainer" class="tasks-container"></div>
+</div>
+
+<div id="itemModal" class="overlay" onclick="if(event.target===this) closeAddModal()">
+  <div class="sheet">
+    <h2>إضافة تجهيز جديد ✨</h2>
+    
+    <div class="field">
+      <label>التصنيف الرئيسي</label>
+      <div style="display: flex; gap: 8px;">
+        <select id="itemCategory" style="flex: 1;"></select>
+        <button type="button" class="btn alt" onclick="addNewCategoryPrompt()" style="white-space: nowrap;">+ تصنيف جديد</button>
+      </div>
     </div>
 
-    <script>
-        // إعدادات الرمز السري (افتراضي: 1234، يمكنك تعديله)
-        const DEVICE_PIN = "1234"; 
-        let currentFilter = "الكل";
-        let tasks = JSON.parse(localStorage.getItem('wedding_tasks')) || [];
+    <div class="field">
+      <label>اسم التجهيز (مثال: القاعة، القهوة، الحلا...)</label>
+      <input id="itemTitle" type="text" placeholder="اكتب اسم التجهيز هنا...">
+    </div>
 
-        // إدارة إدخال الرمز
-        const pinInputs = document.querySelectorAll('.pin-input');
-        pinInputs.forEach((input, index) => {
-            input.addEventListener('input', (e) => {
-                if (e.target.value && index < pinInputs.length - 1) {
-                    pinInputs[index + 1].focus();
-                }
-            });
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !input.value && index > 0) {
-                    pinInputs[index - 1].focus();
-                }
-            });
-        });
+    <div class="row-fields">
+      <div class="field">
+        <label>التاريخ المقترح</label>
+        <input id="itemDate" type="date">
+      </div>
+      <div class="field">
+        <label>إجمالي القيمة (ريال)</label>
+        <input id="itemAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
 
-        function checkPin() {
-            let enteredPin = Array.from(pinInputs).map(i => i.value).join('');
-            if (enteredPin === DEVICE_PIN) {
-                document.getElementById('loginScreen').classList.add('hidden');
-                document.getElementById('dashboardScreen').classList.remove('hidden');
-                renderTasks();
-            } else {
-                document.getElementById('pinError').classList.remove('hidden');
-                pinInputs.forEach(i => i.value = '');
-                pinInputs[0].focus();
-            }
-        }
+    <div class="payment-box">
+      <div class="payment-modes">
+        <label><input type="radio" name="payMode" value="none" checked onchange="onPaymentModeChange()">غير مدفوع</label>
+        <label><input type="radio" name="payMode" value="deposit" onchange="onPaymentModeChange()">عربون / دفعة</label>
+        <label><input type="radio" name="payMode" value="full" onchange="onPaymentModeChange()">مدفوع بالكامل</label>
+      </div>
+      <div class="field" id="paidWrap" style="display: none; margin-top: 10px; margin-bottom: 0;">
+        <label>المبلغ المدفوع (ريال)</label>
+        <input id="itemPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
 
-        function logout() {
-            document.getElementById('dashboardScreen').classList.add('hidden');
-            document.getElementById('loginScreen').classList.remove('hidden');
-            pinInputs.forEach(i => i.value = '');
-        }
+    <div class="field" style="margin-top: 14px;">
+      <label>ملاحظات إضافية</label>
+      <textarea id="itemNote" rows="2" placeholder="أية تفاصيل أو أرقام تواصل..."></textarea>
+    </div>
 
-        // إضافة مهمة
-        function addTask() {
-            const title = document.getElementById('taskTitle').value.trim();
-            const category = document.getElementById('taskCategory').value;
-            const date = document.getElementById('taskDate').value;
-            const notes = document.getElementById('taskNotes').value.trim();
+    <div class="actions-bar" style="margin-top: 20px; margin-bottom: 0;">
+      <button class="btn" onclick="saveItem()">حفظ التجهيز</button>
+      <button class="btn alt" onclick="closeAddModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
 
-            if (!title) {
-                alert('الرجاء كتابة اسم المهمة على الأقل');
-                return;
-            }
+<script>
+const THEME_KEY = "zawajna_app_theme_v9";
+let currentUser = localStorage.getItem("zawajna_current_user");
 
-            const newTask = {
-                id: Date.now(),
-                title,
-                category,
-                date,
-                notes,
-                completed: false
-            };
+let db = { tasks: [], categories: [], filter: "الكل" };
 
-            tasks.unshift(newTask);
-            saveAndRender();
+const $ = id => document.getElementById(id);
 
-            // تفريغ الحقول
-            document.getElementById('taskTitle').value = '';
-            document.getElementById('taskDate').value = '';
-            document.getElementById('taskNotes').value = '';
-        }
+function initApp() {
+  applyTheme();
+  if (!currentUser) {
+    $("loginScreen").style.display = "flex";
+  } else {
+    $("loginScreen").style.display = "none";
+    loadUserData();
+    updateHeaderInfo();
+    render();
+  }
+}
 
-        // تبديل حالة الإنجاز
-        function toggleTask(id) {
-            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
-            saveAndRender();
-        }
+function promptLogin(role) {
+  let passKey = "zawajna_pass_" + role;
+  let savedPass = localStorage.getItem(passKey);
 
-        // حذف مهمة
-        function deleteTask(id) {
-            tasks = tasks.filter(t => t.id !== id);
-            saveAndRender();
-        }
+  if (!savedPass) {
+    // تعيين كلمة سر جديدة لأول مرة
+    let newPass = prompt(role === 'groom' ? "قم بتعيين كلمة السر الخاصة بك (العريس):" : "قم بتعيين كلمة السر الخاصة بك (العروسة):");
+    if (!newPass) return;
+    localStorage.setItem(passKey, newPass.trim());
+    loginAs(role);
+  } else {
+    // التحقق من كلمة السر
+    let enteredPass = prompt(role === 'groom' ? "أدخل كلمة السر الخاصة بالعريس:" : "أدخل كلمة السر الخاصة بالعروسة:");
+    if (enteredPass === null) return;
+    if (enteredPass.trim() === savedPass) {
+      loginAs(role);
+    } else {
+      alert("كلمة السر غير صحيحة!");
+    }
+  }
+}
 
-        // الفلترة
-        function setFilter(category, element) {
-            currentFilter = category;
-            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-            element.classList.add('active');
-            renderTasks();
-        }
+function loginAs(role) {
+  currentUser = role;
+  localStorage.setItem("zawajna_current_user", role);
+  $("loginScreen").style.display = "none";
+  loadUserData();
+  updateHeaderInfo();
+  render();
+}
 
-        // حفظ وعرض
-        function saveAndRender() {
-            localStorage.setItem('wedding_tasks', JSON.stringify(tasks));
-            renderTasks();
-        }
+function logout() {
+  localStorage.removeItem("zawajna_current_user");
+  currentUser = null;
+  $("loginScreen").style.display = "flex";
+}
 
-        function renderTasks() {
-            const listEl = document.getElementById('tasksList');
-            const totalEl = document.getElementById('totalTasks');
-            const completedEl = document.getElementById('completedTasks');
-            const pendingEl = document.getElementById('pendingTasks');
-            const progressBar = document.getElementById('progressBar');
+function getStorageKey() {
+  return "zawajna_data_" + currentUser;
+}
 
-            // حساب الإحصائيات
-            const total = tasks.length;
-            const completed = tasks.filter(t => t.completed).length;
-            const pending = total - completed;
-            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+function loadUserData() {
+  let saved = localStorage.getItem(getStorageKey());
+  if (saved) {
+    try {
+      db = JSON.parse(saved);
+    } catch(e) {
+      db = { tasks: [], categories: [], filter: "الكل" };
+    }
+  } else {
+    db = { tasks: [], categories: [], filter: "الكل" };
+  }
+  if (!Array.isArray(db.categories)) db.categories = [];
+  if (!db.filter) db.filter = "الكل";
+}
 
-            totalEl.textContent = total;
-            completedEl.textContent = completed;
-            pendingEl.textContent = pending;
-            progressBar.style.width = percent + '%';
+function updateHeaderInfo() {
+  if (currentUser === 'groom') {
+    $("headerTitle").textContent = "قائمة العريس";
+    $("headerSubtitle").textContent = "مساحة التجهيز الخاصة بك";
+    $("headerAvatar").textContent = "🤵‍♂️";
+  } else if (currentUser === 'bride') {
+    $("headerTitle").textContent = "قائمة العروسة";
+    $("headerSubtitle").textContent = "مساحة التجهيز الخاصة بكِ";
+    $("headerAvatar").textContent = "👰‍♀️";
+  }
+}
 
-            // تصفية المهام
-            let filtered = tasks;
-            if (currentFilter !== 'الكل') {
-                filtered = tasks.filter(t => t.category === currentFilter);
-            }
+function applyTheme() {
+  const isDark = localStorage.getItem(THEME_KEY) === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+  $("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
+}
 
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 20px;">لا توجد مهام مطابقة حالياً</p>`;
-                return;
-            }
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains("dark");
+  localStorage.setItem(THEME_KEY, isDark ? "light" : "dark");
+  applyTheme();
+}
 
-            listEl.innerHTML = filtered.map(t => `
-                <div class="task-item ${t.completed ? 'completed' : ''}">
-                    <div class="task-info ${t.completed ? 'completed' : ''}" style="flex: 1; cursor: pointer;" onclick="toggleTask(${t.id})">
-                        <h4>${t.title}</h4>
-                        ${t.notes ? `<p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">💬 ${t.notes}</p>` : ''}
-                        <div class="task-meta">
-                            <span>🏷️ ${t.category}</span>
-                            ${t.date ? `<span>📅 ${t.date}</span>` : ''}
-                        </div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="action-btn" onclick="toggleTask(${t.id})" title="${t.completed ? 'إلغاء الإنجاز' : 'إنجاز'}">${t.completed ? '↩️' : '✅'}</button>
-                        <button class="action-btn" onclick="deleteTask(${t.id})" title="حذف">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-    </script>
+function saveDB() {
+  if (currentUser) {
+    localStorage.setItem(getStorageKey(), JSON.stringify(db));
+  }
+  render();
+}
+
+function populateCategoriesDropdown(selected = "") {
+  let cats = [...new Set(db.categories.filter(Boolean))];
+  if (!cats.length) {
+    $("itemCategory").innerHTML = `<option value="" disabled selected>لا توجد تصنيفات، أضف تصنيفاً جديداً</option>`;
+  } else {
+    $("itemCategory").innerHTML = cats.map(c => `<option value="${safe(c)}" ${c===selected?'selected':''}>${safe(c)}</option>`).join("");
+  }
+}
+
+function addNewCategoryPrompt() {
+  let c = prompt("اكتب اسم التصنيف الرئيسي الجديد (مثال: القاعة، الضيافة...):");
+  if (!c) return;
+  c = c.trim();
+  if (!c) return;
+  if (!db.categories.includes(c)) {
+    db.categories.push(c);
+    saveDB();
+  }
+  populateCategoriesDropdown(c);
+}
+
+function openAddModal() {
+  let cats = db.categories.filter(Boolean);
+  if (cats.length === 0) {
+    let firstCat = prompt("لم تقم بإضافة أي تصنيف رئيسي بعد.\nاكتب اسم أول تصنيف رئيسي (مثل: القاعة):");
+    if (!firstCat) return;
+    firstCat = firstCat.trim();
+    if (firstCat) {
+      db.categories.push(firstCat);
+      saveDB();
+    }
+  }
+  populateCategoriesDropdown();
+  $("itemModal").classList.add("show");
+  $("itemTitle").focus();
+  onPaymentModeChange();
+}
+
+function closeAddModal() {
+  $("itemModal").classList.remove("show");
+  ["itemTitle", "itemAmount", "itemPaid", "itemNote", "itemDate"].forEach(id => $(id).value = "");
+  document.querySelector('input[name="payMode"][value="none"]').checked = true;
+  onPaymentModeChange();
+}
+
+function onPaymentModeChange() {
+  let mode = document.querySelector('input[name="payMode"]:checked').value;
+  $("paidWrap").style.display = mode === "deposit" ? "block" : "none";
+}
+
+function saveItem() {
+  let cat = $("itemCategory").value;
+  if (!cat) { alert("الرجاء اختيار أو إضافة تصنيف رئيسي أولاً."); return; }
+  let title = $("itemTitle").value.trim();
+  if (!title) { alert("الرجاء إدخال اسم التجهيز."); return; }
+  
+  let amount = Math.max(0, Number($("itemAmount").value) || 0);
+  let mode = document.querySelector('input[name="payMode"]:checked').value;
+  let paid = 0;
+  if (mode === "full") paid = amount;
+  if (mode === "deposit") paid = Math.min(amount, Math.max(0, Number($("itemPaid").value) || 0));
+
+  db.tasks.unshift({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+    title, cat,
+    date: $("itemDate").value,
+    note: $("itemNote").value.trim(),
+    amount, paid,
+    done: amount > 0 ? paid >= amount : false
+  });
+
+  closeAddModal();
+  saveDB();
+}
+
+function itemPct(t) {
+  if (t.amount > 0) return Math.min(100, Math.round((t.paid / t.amount) * 100));
+  return t.done ? 100 : 0;
+}
+
+function toggleItem(id) {
+  let t = db.tasks.find(x => x.id === id);
+  if (t) {
+    if (t.amount > 0) {
+      t.paid = t.paid >= t.amount ? 0 : t.amount;
+      t.done = t.paid >= t.amount;
+    } else {
+      t.done = !t.done;
+    }
+    saveDB();
+  }
+}
+
+function removeItem(id) {
+  if (confirm("هل أنت متأكد من حذف هذا التجهيز؟")) {
+    db.tasks = db.tasks.filter(x => x.id !== id);
+    saveDB();
+  }
+}
+
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\x27':'&#039;'}[c]));
+}
+
+function formatMoney(n) {
+  return Number(n || 0).toLocaleString("ar-SA", { maximumFractionDigits: 2 }) + " ريال";
+}
+
+function render() {
+  if (!currentUser) return;
+  let all = db.tasks;
+  let total = all.length;
+  let doneCount = all.filter(x => itemPct(x) >= 100).length;
+  let leftCount = total - doneCount;
+
+  $("statTotal").textContent = total;
+  $("statDone").textContent = doneCount;
+  $("statLeft").textContent = leftCount;
+
+  let overallPct = total ? Math.round(all.reduce((acc, t) => acc + itemPct(t), 0) / total) : 0;
+  $("overallPctText").textContent = overallPct + "%";
+  $("overallFill").style.width = overallPct + "%";
+
+  let withMoney = all.filter(x => x.amount > 0);
+  let totalAmt = withMoney.reduce((acc, x) => acc + x.amount, 0);
+  let totalPaid = withMoney.reduce((acc, x) => acc + x.paid, 0);
+  let moneyPct = totalAmt ? Math.round((totalPaid / totalAmt) * 100) : 0;
+  $("moneyPctText").textContent = moneyPct + "%";
+  $("moneyFill").style.width = moneyPct + "%";
+  $("moneyDetails").textContent = totalAmt ? `إجمالي المصاريف: ${formatMoney(totalAmt)} — المدفوع: ${formatMoney(totalPaid)} — المتبقي: ${formatMoney(totalAmt - totalPaid)}` : "لم تُسجل مبالغ مالية بعد.";
+
+  let grouped = {};
+  let allCats = [...new Set([...db.categories, ...all.map(t => t.cat)])].filter(Boolean);
+  allCats.forEach(c => grouped[c] = []);
+  all.forEach(t => {
+    if (!grouped[t.cat]) grouped[t.cat] = [];
+    grouped[t.cat].push(t);
+  });
+
+  $("categoriesGrid").innerHTML = Object.entries(grouped).map(([catName, ts]) => {
+    let cp = ts.length ? Math.round(ts.reduce((a, t) => a + itemPct(t), 0) / ts.length) : 0;
+    let am = ts.reduce((a, t) => a + t.amount, 0);
+    let pd = ts.reduce((a, t) => a + t.paid, 0);
+    return `<div class="category-card" onclick="setFilter('${safe(catName)}')">
+      <div class="category-head">
+        <div class="category-title">${safe(catName)}</div>
+        <div class="category-pct">${cp}%</div>
+      </div>
+      <div class="category-submeta">${ts.length} تجهيز${ts.length===1?'':'ات'}${am ? ` · مدفوع ${formatMoney(pd)}` : ''}</div>
+      <div class="progress-track" style="height: 6px;">
+        <div class="progress-fill" style="width: ${cp}%;"></div>
+      </div>
+    </div>`;
+  }).join("") || "<div class='empty-state' style='grid-column:1/-1;'>لا توجد تصنيفات بعد. أضف تجهيزك الأول عبر زر (إضافة تجهيز جديد)!</div>";
+
+  let filterList = ["الكل", ...allCats];
+  $("filterPills").innerHTML = filterList.map(f => `<button class="btn alt" style="flex:none; padding:8px 14px; font-size:12px; ${db.filter===f?'border-color:var(--accent); background:var(--accent-light); color:var(--accent-dark); font-weight:700;':''}" onclick="setFilter('${safe(f)}')">${safe(f)}</button>`).join("");
+  $("filterLabel").textContent = db.filter;
+
+  let list = db.filter === "الكل" ? all : all.filter(x => x.cat === db.filter);
+  $("tasksContainer").innerHTML = list.length ? list.map(x => {
+    let p = itemPct(x);
+    let statusText = x.amount === 0 ? (x.done ? "مكتمل" : "قيد العمل") : (x.paid >= x.amount ? "مدفوع بالكامل" : x.paid > 0 ? "عربون / دفعة" : "غير مدفوع");
+    let statusClass = x.amount === 0 ? (x.done ? "full" : "none") : (x.paid >= x.amount ? "full" : x.paid > 0 ? "deposit" : "none");
+
+    return `<article class="task-card ${p>=100?'done':''}">
+      <button class="checkbox-btn" onclick="toggleItem('${x.id}')" aria-label="تغيير الحالة"></button>
+      <div class="task-content">
+        <div class="task-title">
+          <span>${safe(x.title)}</span>
+          <span class="status-badge ${statusClass}">${statusText}</span>
+        </div>
+        <div class="task-meta">
+          ${x.date ? `📅 ${x.date} · ` : ""}
+          ${x.note ? safe(x.note) + " · " : ""}
+          نسبة الإنجاز: <b>${p}%</b>
+        </div>
+        ${x.amount ? `<div class="task-money">
+          <div class="money-row"><span>إجمالي القيمة</span><b>${formatMoney(x.amount)}</b></div>
+          <div class="money-row"><span>المدفوع</span><b>${formatMoney(x.paid)}</b></div>
+          <div class="money-row"><span>المتبقي</span><b>${formatMoney(Math.max(0, x.amount - x.paid))}</b></div>
+        </div>` : ""}
+      </div>
+      <span class="cat-badge">${safe(x.cat)}</span>
+      <button class="icon-btn" style="width:36px; height:36px; font-size:14px;" onclick="removeItem('${x.id}')" title="حذف">🗑️</button>
+    </article>`;
+  }).join("") : `<div class='empty-state'>لا توجد تجهيزات ضمن هذا التصنيف حتى الآن 🤍</div>`;
+}
+
+function setFilter(f) {
+  db.filter = f;
+  saveDB();
+}
+
+initApp();
+</script>
 </body>
 </html>
