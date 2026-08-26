@@ -1,368 +1,930 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تطبيق زواجنا 💍</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زواجنا 💍</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap');
 
 :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --text-muted: #64748b;
-    --primary: #8b5cf6;
-    --primary-hover: #7c3aed;
-    --border: #e2e8f0;
-    --danger: #ef4444;
-    --success: #22c55e;
+  --bg: #f8f6f2;
+  --card: #ffffff;
+  --ink: #221f26;
+  --muted: #847d8f;
+  --accent: #9333ea;
+  --accent-light: #f3e8ff;
+  --accent-dark: #7e22ce;
+  --line: #eee9f2;
+  --good: #16a34a;
+  --shadow: 0 10px 30px rgba(34, 31, 38, 0.05);
+  --font-main: 'Cairo', 'Tajawal', sans-serif;
+  --font-title: 'Amiri', serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
-body { background: var(--bg); color: var(--text); padding: 16px; }
-
-.container { max-width: 600px; margin: 0 auto; padding-bottom: 50px; }
-
-.card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-    border: 1px solid var(--border);
-    margin-bottom: 16px;
+html.dark {
+  --bg: #121017;
+  --card: #1c1822;
+  --ink: #f5f2f8;
+  --muted: #a39cae;
+  --accent: #a855f7;
+  --accent-light: rgba(168, 85, 247, 0.15);
+  --accent-dark: #c084fc;
+  --line: #2e2838;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-h2 { font-size: 1.25rem; margin-bottom: 16px; color: var(--text); }
-
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 1rem;
-    margin-bottom: 12px;
-    outline: none;
-    background: var(--card);
-    color: var(--text);
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-main);
+  transition: background 0.3s, color 0.3s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-input:focus, select:focus { border-color: var(--primary); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+.app {
+  width: min(940px, 100%);
+  margin: auto;
+  padding: 20px 16px 100px;
+}
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 30px;
+  width: min(420px, 100%);
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.login-card h2 {
+  font-family: var(--font-title);
+  margin-top: 10px;
+  font-size: 26px;
+}
+.users-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.user-btn {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 10px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.user-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+.user-btn span.avatar { font-size: 32px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logoMark {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+}
+
+.logo h1 {
+  font-family: var(--font-title);
+  font-size: 22px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.logo p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e1829, #3b2854);
+  color: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 35px rgba(59, 40, 84, 0.25);
+}
+
+.hero small { opacity: 0.9; font-size: 14px; font-weight: 700; color: #e9d5ff; }
+.hero h2 { font-family: var(--font-title); margin: 6px 0 0; font-size: 26px; font-weight: 700; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.stat-card b {
+  display: block;
+  font-size: 26px;
+  font-family: var(--font-title);
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.stat-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+.progress-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #c084fc);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.actions-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
 
 .btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 700;
-    width: 100%;
-    cursor: pointer;
-    transition: background 0.2s;
+  border-radius: 14px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.25);
+  flex: 1;
+}
+.btn.alt {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
-.btn:hover { background: var(--primary-hover); }
-
-.btn-danger { background: var(--danger); }
-.btn-danger:hover { background: #dc2626; }
-
-.btn-secondary { background: #f1f5f9; color: var(--text); }
-.btn-secondary:hover { background: #e2e8f0; }
-
-.flex { display: flex; gap: 8px; }
-
-.item-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    border-bottom: 1px solid var(--border);
-    gap: 10px;
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.item-row:last-child { border-bottom: none; }
-
-.badge {
-    background: #ede9fe;
-    color: var(--primary);
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
+.category-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: 0.2s;
 }
+.category-card:hover { border-color: var(--accent); }
 
-.header-flex {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+.category-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
+.category-title { font-weight: 700; font-size: 15px; }
+.category-pct { font-weight: 800; color: var(--accent); font-size: 14px; }
+.category-submeta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
 
-.logout-btn {
-    background: none;
-    border: none;
-    color: var(--danger);
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-weight: 600;
+.tasks-container { display: grid; gap: 12px; }
+
+.task-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
 }
+.task-card.done { opacity: 0.75; }
+
+.checkbox-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--muted);
+  background: var(--card);
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+.done .checkbox-btn { background: var(--good); border-color: var(--good); color: white; }
+.done .checkbox-btn::after { content: "✓"; font-weight: 800; font-size: 14px; }
+
+.task-content { flex: 1; min-width: 0; }
+.task-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.done .task-title span { text-decoration: line-through; color: var(--muted); }
+
+.status-badge { font-size: 10px; padding: 3px 8px; border-radius: 99px; font-weight: 600; }
+.status-badge.full { background: #dcfce7; color: #166534; }
+.status-badge.deposit { background: #fef3c7; color: #92400e; }
+.status-badge.none { background: #f3f4f6; color: #4b5563; }
+
+.task-meta { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+.task-money { margin-top: 10px; background: var(--accent-light); border-radius: 12px; padding: 10px 12px; font-size: 11px; }
+.money-row { display: flex; justify-content: space-between; margin: 3px 0; }
+.money-row b { color: var(--accent-dark); }
+
+.cat-badge { font-size: 10px; background: var(--accent-light); color: var(--accent-dark); border-radius: 99px; padding: 4px 10px; font-weight: 600; }
+.empty-state { background: var(--card); border: 2px dashed var(--line); border-radius: 20px; text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; align-items: flex-end; z-index: 50; padding: 10px; }
+.overlay.show { display: flex; }
+.sheet { background: var(--card); color: var(--ink); width: min(600px, 100%); margin: auto; border-radius: 28px; padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.sheet h2 { margin: 0 0 16px; font-family: var(--font-title); font-size: 22px; }
+
+.field { margin-bottom: 14px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; outline: none; background: var(--bg); color: var(--ink); font-size: 14px; }
+.row-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.payment-box { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 10px; }
+.payment-modes { display: flex; gap: 8px; }
+.payment-modes label { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 600; background: var(--card); cursor: pointer; }
+.payment-modes input { display: none; }
+.payment-modes label:has(input:checked) { border-color: var(--accent); background: var(--accent-light); color: var(--accent-dark); }
 </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- شاشة تسجيل الدخول -->
-    <div id="loginScreen" class="card" style="margin-top: 50px;">
-        <h2 style="text-align: center;">تطبيق زواجنا 💍</h2>
-        <input type="text" id="loginUser" placeholder="اسم المستخدم">
-        <input type="password" id="loginPass" placeholder="كلمة المرور">
-        <select id="loginRole">
-            <option value="عريس">عريس 🤵</option>
-            <option value="عروس">عروس 👰</option>
-        </select>
-        <button class="btn" onclick="handleLogin()">دخول</button>
+<!-- شاشة اختيار المستخدم -->
+<div id="loginScreen" class="login-screen" style="display: none;">
+  <div class="login-card">
+    <div class="logoMark" style="margin: 0 auto 16px; width: 64px; height: 64px; font-size: 32px;">💍</div>
+    <h2>مرحباً بكم في زواجنا</h2>
+    <p style="color: var(--muted); font-size: 13px; margin-top: 6px;">   اختر حسابك الخاص للدخول لتجهيزاتك  </p>
+    
+    <div class="users-grid">
+      <button class="user-btn" onclick="promptLogin('groom')">
+        <span class="avatar">🤵‍♂️</span>
+        <span>العريس</span>
+      </button>
+      <button class="user-btn" onclick="promptLogin('bride')">
+        <span class="avatar">👰‍♀️</span>
+        <span>العروسة</span>
+      </button>
     </div>
-
-    <!-- لوحة التحكم الرئيسية -->
-    <div id="mainApp" style="display: none;">
-        <div class="header-flex">
-            <div>
-                <h2 id="welcomeTitle" style="margin-bottom: 4px;">أهلاً بالعريس</h2>
-                <p id="subUser" style="color: var(--text-muted); font-size: 0.85rem;"></p>
-            </div>
-            <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
-        </div>
-
-        <!-- الملخص -->
-        <div class="card">
-            <h2>الملخص المالي</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;">
-                <div style="background: #f8fafc; padding: 12px; border-radius: 10px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">إجمالي التجهيزات</span>
-                    <h3 id="statTotal" style="color: var(--primary); margin-top: 4px;">0 ر.س</h3>
-                </div>
-                <div style="background: #f8fafc; padding: 12px; border-radius: 10px;">
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">المبلغ المدفوع</span>
-                    <h3 id="statPaid" style="color: var(--success); margin-top: 4px;">0 ر.س</h3>
-                </div>
-            </div>
-        </div>
-
-        <!-- إدارة التصنيفات -->
-        <div class="card">
-            <h2>إدارة التصنيفات</h2>
-            <div class="flex">
-                <input type="text" id="newCatName" placeholder="اسم التصنيف الجديد" style="margin-bottom:0;">
-                <button class="btn" style="width: 120px;" onclick="addCategory()">إضافة</button>
-            </div>
-            <div id="categoriesList" style="margin-top: 12px;"></div>
-        </div>
-
-        <!-- إضافة تجهيز -->
-        <div class="card">
-            <h2>إضافة تجهيز أو مصروف</h2>
-            <input type="text" id="itemName" placeholder="اسم التجهيز">
-            <select id="itemCategory"></select>
-            <div class="flex">
-                <input type="number" id="itemTotal" placeholder="المبلغ الإجمالي">
-                <input type="number" id="itemPaid" placeholder="المبلغ المدفوع (عربون)">
-            </div>
-            <button class="btn" onclick="addItem()">إضافة للقائمة</button>
-        </div>
-
-        <!-- قائمة التجهيزات -->
-        <div class="card">
-            <h2>قائمة التجهيزات</h2>
-            <div id="itemsList"></div>
-        </div>
-    </div>
+  </div>
 </div>
 
-<!-- نافذة التعديل -->
-<div id="editModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; padding:16px; z-index:100;">
-    <div class="card" style="width: 100%; max-width: 400px; margin-bottom: 0;">
-        <h2>تعديل التجهيز</h2>
-        <input type="hidden" id="editId">
-        <input type="text" id="editItemName" placeholder="اسم التجهيز">
-        <select id="editItemCategory"></select>
-        <input type="number" id="editItemTotal" placeholder="المبلغ الإجمالي">
-        <input type="number" id="editItemPaid" placeholder="المبلغ المدفوع">
-        <div class="flex">
-            <button class="btn" onclick="saveEdit()">حفظ التعديلات</button>
-            <button class="btn btn-secondary" onclick="closeEditModal()">إلغاء</button>
-        </div>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logoMark" id="headerAvatar">💍</div>
+      <div>
+        <h1 id="headerTitle">زواجنا</h1>
+        <p id="headerSubtitle">لوحة التجهيز والإدارة</p>
+      </div>
     </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الداكن">🌙</button>
+      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <small id="heroGreeting"></small>
+    <h2>كل خطوة تقربكم لليلتكم السعيدة 🤍</h2>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-card"><b id="statTotal">0</b><span>إجمالي التجهيزات</span></div>
+    <div class="stat-card"><b id="statDone">0</b><span>المكتملة</span></div>
+    <div class="stat-card"><b id="statLeft">0</b><span>المتبقية</span></div>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-header">
+      <span>نسبة الإنجاز العامة</span>
+      <span id="overallPctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="overallFill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-header">
+      <span>الميزانية والمصاريف</span>
+      <span id="moneyPctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="moneyFill" class="progress-fill" style="background: linear-gradient(90deg, #10b981, #34d399);"></div>
+    </div>
+    <div id="moneyDetails" style="font-size: 11px; color: var(--muted); margin-top: 8px;">لم تُسجل مبالغ مالية بعد.</div>
+  </div>
+
+  <div class="actions-bar">
+    <button class="btn" onclick="openAddModal()">+ إضافة تجهيز جديد</button>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:24px 4px 12px;">
+    <h3 style="margin:0; font-family:var(--font-title); font-size:18px;">التصنيفات والأقسام</h3>
+    <button class="btn alt" style="padding: 6px 12px; font-size: 11px; flex: none;" onclick="openCategoriesManager()">⚙️ إدارة التصنيفات</button>
+  </div>
+  <div id="categoriesGrid" class="categories-grid"></div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:24px 4px 12px;">
+    <h3 style="margin:0; font-family:var(--font-title); font-size:18px;">تفاصيل التجهيزات</h3>
+    <span id="filterLabel" style="font-size:11px; color:var(--accent); font-weight:700;">الكل</span>
+  </div>
+  
+  <div id="filterPills" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px;"></div>
+  <div id="tasksContainer" class="tasks-container"></div>
+</div>
+
+<!-- إضافة أو تعديل تجهيز -->
+<div id="itemModal" class="overlay" onclick="if(event.target===this) closeAddModal()">
+  <div class="sheet">
+    <h2 id="modalTitle">إضافة تجهيز جديد ✨</h2>
+    
+    <div class="field">
+      <label>التصنيف الرئيسي</label>
+      <div style="display: flex; gap: 8px;">
+        <select id="itemCategory" style="flex: 1;"></select>
+        <button type="button" class="btn alt" onclick="addNewCategoryPrompt()" style="white-space: nowrap;">+ تصنيف جديد</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>اسم التجهيز</label>
+      <input id="itemTitle" type="text" placeholder="اكتب اسم التجهيز هنا...">
+    </div>
+
+    <div class="row-fields">
+      <div class="field">
+        <label>التاريخ المقترح</label>
+        <input id="itemDate" type="date">
+      </div>
+      <div class="field">
+        <label>إجمالي القيمة (ريال)</label>
+        <input id="itemAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
+
+    <div class="payment-box">
+      <div class="payment-modes">
+        <label><input type="radio" name="payMode" value="none" checked onchange="onPaymentModeChange()">غير مدفوع</label>
+        <label><input type="radio" name="payMode" value="deposit" onchange="onPaymentModeChange()">عربون / دفعة</label>
+        <label><input type="radio" name="payMode" value="full" onchange="onPaymentModeChange()">مدفوع بالكامل</label>
+      </div>
+      <div class="field" id="paidWrap" style="display: none; margin-top: 10px; margin-bottom: 0;">
+        <label>المبلغ المدفوع (ريال)</label>
+        <input id="itemPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
+
+    <div class="field" style="margin-top: 14px;">
+      <label>ملاحظات إضافية</label>
+      <textarea id="itemNote" rows="2" placeholder="أية تفاصيل أو أرقام تواصل..."></textarea>
+    </div>
+
+    <div class="actions-bar" style="margin-top: 20px; margin-bottom: 0;">
+      <button class="btn" onclick="saveItem()">حفظ</button>
+      <button class="btn alt" onclick="closeAddModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إدارة التصنيفات -->
+<div id="catsModal" class="overlay" onclick="if(event.target===this) closeCategoriesManager()">
+  <div class="sheet">
+    <h2>إدارة التصنيفات ⚙️</h2>
+    <div id="catsManagerList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; max-height: 50vh; overflow-y: auto;"></div>
+    <div class="actions-bar" style="margin-bottom: 0;">
+      <button class="btn alt" onclick="closeCategoriesManager()">إغلاق</button>
+    </div>
+  </div>
 </div>
 
 <script>
-    let db = JSON.parse(localStorage.getItem('wedding_app_db_v2')) || {
-        user: '',
-        role: 'عريس',
-        categories: ['قاعات', 'ضيافة', 'تجهيزات', 'مصاريف'],
-        items: []
-    };
+const THEME_KEY = "zawajna_app_theme_v9";
+let currentUser = localStorage.getItem("zawajna_current_user");
 
-    function saveData() {
-        localStorage.setItem('wedding_app_db_v2', JSON.stringify(db));
-        render();
+let db = { tasks: [], categories: [], filter: "الكل" };
+let editingTaskId = null; // متغير لحفظ التجهيز اللي نعدل عليه
+
+const $ = id => document.getElementById(id);
+
+function initApp() {
+  applyTheme();
+  if (!currentUser) {
+    $("loginScreen").style.display = "flex";
+  } else {
+    $("loginScreen").style.display = "none";
+    loadUserData();
+    updateHeaderInfo();
+    render();
+  }
+}
+
+function promptLogin(role) {
+  let passKey = "zawajna_pass_" + role;
+  let savedPass = localStorage.getItem(passKey);
+
+  if (!savedPass) {
+    let newPass = prompt(role === 'groom' ? "قم بتعيين كلمة السر الخاصة بك (العريس):" : "قم بتعيين كلمة السر الخاصة بك (العروسة):");
+    if (!newPass) return;
+    localStorage.setItem(passKey, newPass.trim());
+    loginAs(role);
+  } else {
+    let enteredPass = prompt(role === 'groom' ? "أدخل كلمة السر الخاصة بالعريس:" : "أدخل كلمة السر الخاصة بالعروسة:");
+    if (enteredPass === null) return;
+    if (enteredPass.trim() === savedPass) {
+      loginAs(role);
+    } else {
+      alert("كلمة السر غير صحيحة!");
     }
+  }
+}
 
-    function handleLogin() {
-        const user = document.getElementById('loginUser').value.trim();
-        const role = document.getElementById('loginRole').value;
-        if(!user) { alert('الرجاء إدخال اسم المستخدم'); return; }
-        db.user = user;
-        db.role = role;
-        saveData();
-        checkAuth();
+function loginAs(role) {
+  currentUser = role;
+  localStorage.setItem("zawajna_current_user", role);
+  $("loginScreen").style.display = "none";
+  loadUserData();
+  updateHeaderInfo();
+  render();
+}
+
+function logout() {
+  localStorage.removeItem("zawajna_current_user");
+  currentUser = null;
+  $("loginScreen").style.display = "flex";
+}
+
+function getStorageKey() {
+  return "zawajna_data_" + currentUser;
+}
+
+function loadUserData() {
+  let saved = localStorage.getItem(getStorageKey());
+  if (saved) {
+    try {
+      db = JSON.parse(saved);
+    } catch(e) {
+      db = { tasks: [], categories: [], filter: "الكل" };
     }
+  } else {
+    db = { tasks: [], categories: [], filter: "الكل" };
+  }
+  if (!Array.isArray(db.categories)) db.categories = [];
+  if (!db.filter) db.filter = "الكل";
+}
 
-    function checkAuth() {
-        if(db.user) {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainApp').style.display = 'block';
-            document.getElementById('welcomeTitle').innerText = db.role === 'عريس' ? 'أهلاً بالعريس' : 'أهلاً بالعروس';
-            document.getElementById('subUser').innerText = `مرحباً بك يا ${db.user}`;
-            render();
-        } else {
-            document.getElementById('loginScreen').style.display = 'block';
-            document.getElementById('mainApp').style.display = 'none';
-        }
+function updateHeaderInfo() {
+  if (currentUser === 'groom') {
+    $("headerTitle").textContent = "قائمة العريس";
+    $("headerSubtitle").textContent = "مساحة التجهيز الخاصة بك";
+    $("headerAvatar").textContent = "🤵‍♂️";
+    $("heroGreeting").textContent = "أهلاً بالعريس 🤵‍♂️";
+  } else if (currentUser === 'bride') {
+    $("headerTitle").textContent = "قائمة العروسة";
+    $("headerSubtitle").textContent = "مساحة التجهيز الخاصة بكِ";
+    $("headerAvatar").textContent = "👰‍♀️";
+    $("heroGreeting").textContent = "أهلاً بالعروسة 👰‍♀️";
+  }
+}
+
+function applyTheme() {
+  const isDark = localStorage.getItem(THEME_KEY) === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+  $("themeToggleBtn").textContent = isDark ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains("dark");
+  localStorage.setItem(THEME_KEY, isDark ? "light" : "dark");
+  applyTheme();
+}
+
+function saveDB() {
+  if (currentUser) {
+    localStorage.setItem(getStorageKey(), JSON.stringify(db));
+  }
+  render();
+}
+
+function populateCategoriesDropdown(selected = "") {
+  let cats = [...new Set(db.categories.filter(Boolean))];
+  if (!cats.length) {
+    $("itemCategory").innerHTML = `<option value="" disabled selected>لا توجد تصنيفات، أضف تصنيفاً جديداً</option>`;
+  } else {
+    $("itemCategory").innerHTML = cats.map(c => `<option value="${safe(c)}" ${c===selected?'selected':''}>${safe(c)}</option>`).join("");
+  }
+}
+
+function addNewCategoryPrompt() {
+  let c = prompt("اكتب اسم التصنيف الرئيسي الجديد:");
+  if (!c) return;
+  c = c.trim();
+  if (!c) return;
+  if (!db.categories.includes(c)) {
+    db.categories.push(c);
+    saveDB();
+  }
+  populateCategoriesDropdown(c);
+}
+
+function openAddModal() {
+  editingTaskId = null; // تصفير متغير التعديل
+  $("modalTitle").textContent = "إضافة تجهيز جديد ✨";
+  
+  let cats = db.categories.filter(Boolean);
+  if (cats.length === 0) {
+    let firstCat = prompt("لم تقم بإضافة أي تصنيف رئيسي بعد.\nاكتب اسم أول تصنيف رئيسي:");
+    if (!firstCat) return;
+    firstCat = firstCat.trim();
+    if (firstCat) {
+      db.categories.push(firstCat);
+      saveDB();
     }
+  }
+  
+  populateCategoriesDropdown();
+  $("itemTitle").value = "";
+  $("itemAmount").value = "";
+  $("itemPaid").value = "";
+  $("itemNote").value = "";
+  $("itemDate").value = "";
+  
+  document.querySelector('input[name="payMode"][value="none"]').checked = true;
+  $("itemModal").classList.add("show");
+  $("itemTitle").focus();
+  onPaymentModeChange();
+}
 
-    function logout() {
-        db.user = '';
-        saveData();
-        checkAuth();
+function editItem(id) {
+  let t = db.tasks.find(x => x.id === id);
+  if (!t) return;
+  
+  editingTaskId = id;
+  $("modalTitle").textContent = "تعديل التجهيز ✏️";
+  
+  populateCategoriesDropdown(t.cat);
+  $("itemTitle").value = t.title || "";
+  $("itemDate").value = t.date || "";
+  $("itemAmount").value = t.amount || "";
+  $("itemNote").value = t.note || "";
+  
+  // تحديد طريقة الدفع بناءً على المبالغ المحفوظة
+  if (t.amount === 0) {
+    document.querySelector('input[name="payMode"][value="none"]').checked = true;
+    $("itemPaid").value = "";
+  } else if (t.paid >= t.amount) {
+    document.querySelector('input[name="payMode"][value="full"]').checked = true;
+    $("itemPaid").value = t.paid;
+  } else if (t.paid > 0) {
+    document.querySelector('input[name="payMode"][value="deposit"]').checked = true;
+    $("itemPaid").value = t.paid;
+  } else {
+    document.querySelector('input[name="payMode"][value="none"]').checked = true;
+    $("itemPaid").value = "";
+  }
+  
+  $("itemModal").classList.add("show");
+  onPaymentModeChange();
+}
+
+function closeAddModal() {
+  $("itemModal").classList.remove("show");
+  editingTaskId = null;
+}
+
+function onPaymentModeChange() {
+  let mode = document.querySelector('input[name="payMode"]:checked').value;
+  $("paidWrap").style.display = mode === "deposit" ? "block" : "none";
+}
+
+function saveItem() {
+  let cat = $("itemCategory").value;
+  if (!cat) { alert("الرجاء اختيار أو إضافة تصنيف رئيسي أولاً."); return; }
+  let title = $("itemTitle").value.trim();
+  if (!title) { alert("الرجاء إدخال اسم التجهيز."); return; }
+  
+  let amount = Math.max(0, Number($("itemAmount").value) || 0);
+  let mode = document.querySelector('input[name="payMode"]:checked').value;
+  let paid = 0;
+  if (mode === "full") paid = amount;
+  if (mode === "deposit") paid = Math.min(amount, Math.max(0, Number($("itemPaid").value) || 0));
+
+  if (editingTaskId) {
+    let t = db.tasks.find(x => x.id === editingTaskId);
+    if (t) {
+      t.title = title;
+      t.cat = cat;
+      t.date = $("itemDate").value;
+      t.note = $("itemNote").value.trim();
+      t.amount = amount;
+      t.paid = paid;
+      t.done = amount > 0 ? paid >= amount : t.done;
     }
+  } else {
+    db.tasks.unshift({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+      title, cat,
+      date: $("itemDate").value,
+      note: $("itemNote").value.trim(),
+      amount, paid,
+      done: amount > 0 ? paid >= amount : false
+    });
+  }
 
-    function addCategory() {
-        const name = document.getElementById('newCatName').value.trim();
-        if(name && !db.categories.includes(name)) {
-            db.categories.push(name);
-            document.getElementById('newCatName').value = '';
-            saveData();
-        }
+  closeAddModal();
+  saveDB();
+}
+
+/* دوال نافذة إدارة التصنيفات */
+function openCategoriesManager() {
+  renderCategoriesManager();
+  $("catsModal").classList.add("show");
+}
+
+function closeCategoriesManager() {
+  $("catsModal").classList.remove("show");
+  render(); // لتحديث الواجهة الرئيسية بعد أي تعديل
+}
+
+function renderCategoriesManager() {
+  let allCats = [...new Set([...db.categories, ...db.tasks.map(t => t.cat)])].filter(Boolean);
+  $("catsManagerList").innerHTML = allCats.map(c => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;">
+      <span style="font-weight: 700; font-size: 14px;">${safe(c)}</span>
+      <div style="display:flex; gap: 8px;">
+        <button class="icon-btn" style="width:32px; height:32px; font-size:14px; background:var(--card);" onclick="renameCategory('${safe(c)}')" title="تعديل الاسم">✏️</button>
+        <button class="icon-btn" style="width:32px; height:32px; font-size:14px; background:var(--card);" onclick="deleteCategory('${safe(c)}')" title="حذف التصنيف">🗑️</button>
+      </div>
+    </div>
+  `).join("") || "<div style='text-align:center; color:var(--muted); font-size:13px; padding:20px;'>لا توجد تصنيفات حالياً</div>";
+}
+
+function renameCategory(oldName) {
+  let newName = prompt("اكتب الاسم الجديد للتصنيف:", oldName);
+  if (!newName) return;
+  newName = newName.trim();
+  if (!newName || newName === oldName) return;
+
+  let idx = db.categories.indexOf(oldName);
+  if (idx !== -1) db.categories[idx] = newName;
+  else db.categories.push(newName);
+
+  db.tasks.forEach(t => {
+    if (t.cat === oldName) t.cat = newName;
+  });
+
+  if (db.filter === oldName) db.filter = newName;
+
+  saveDB();
+  renderCategoriesManager();
+}
+
+function deleteCategory(catName) {
+  let count = db.tasks.filter(t => t.cat === catName).length;
+  let msg = count > 0 
+    ? `تنبيه: هذا التصنيف يحتوي على (${count}) تجهيز.\nهل أنت متأكد من حذفه مع جميع التجهيزات الموجودة بداخله؟`
+    : `هل أنت متأكد من حذف تصنيف "${catName}"؟`;
+    
+  if (confirm(msg)) {
+    db.categories = db.categories.filter(c => c !== catName);
+    db.tasks = db.tasks.filter(t => t.cat !== catName);
+    if (db.filter === catName) db.filter = "الكل";
+    
+    saveDB();
+    renderCategoriesManager();
+  }
+}
+
+function itemPct(t) {
+  if (t.amount > 0) return Math.min(100, Math.round((t.paid / t.amount) * 100));
+  return t.done ? 100 : 0;
+}
+
+function toggleItem(id) {
+  let t = db.tasks.find(x => x.id === id);
+  if (t) {
+    if (t.amount > 0) {
+      t.paid = t.paid >= t.amount ? 0 : t.amount;
+      t.done = t.paid >= t.amount;
+    } else {
+      t.done = !t.done;
     }
+    saveDB();
+  }
+}
 
-    function deleteCategory(cat) {
-        if(confirm(`هل تريد حذف تصنيف "${cat}"؟`)) {
-            db.categories = db.categories.filter(c => c !== cat);
-            saveData();
-        }
-    }
+function removeItem(id) {
+  if (confirm("هل أنت متأكد من حذف هذا التجهيز؟")) {
+    db.tasks = db.tasks.filter(x => x.id !== id);
+    saveDB();
+  }
+}
 
-    function editCategory(oldName) {
-        const newName = prompt("أدخل الاسم الجديد للتصنيف:", oldName);
-        if(newName && newName.trim() && !db.categories.includes(newName.trim())) {
-            const trimmed = newName.trim();
-            db.categories = db.categories.map(c => c === oldName ? trimmed : c);
-            db.items.forEach(item => {
-                if(item.category === oldName) item.category = trimmed;
-            });
-            saveData();
-        }
-    }
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\x27':'&#039;'}[c]));
+}
 
-    function addItem() {
-        const name = document.getElementById('itemName').value.trim();
-        const category = document.getElementById('itemCategory').value;
-        const total = parseFloat(document.getElementById('itemTotal').value) || 0;
-        const paid = parseFloat(document.getElementById('itemPaid').value) || 0;
+function formatMoney(n) {
+  return Number(n || 0).toLocaleString("ar-SA", { maximumFractionDigits: 2 }) + " ريال";
+}
 
-        if(!name) { alert('أدخل اسم التجهيز'); return; }
+function render() {
+  if (!currentUser) return;
+  let all = db.tasks;
+  let total = all.length;
+  let doneCount = all.filter(x => itemPct(x) >= 100).length;
+  let leftCount = total - doneCount;
 
-        db.items.push({ id: Date.now(), name, category, total, paid });
-        document.getElementById('itemName').value = '';
-        document.getElementById('itemTotal').value = '';
-        document.getElementById('itemPaid').value = '';
-        saveData();
-    }
+  $("statTotal").textContent = total;
+  $("statDone").textContent = doneCount;
+  $("statLeft").textContent = leftCount;
 
-    function deleteItem(id) {
-        if(confirm('هل تريد حذف هذا العنصر؟')) {
-            db.items = db.items.filter(i => i.id !== id);
-            saveData();
-        }
-    }
+  let overallPct = total ? Math.round(all.reduce((acc, t) => acc + itemPct(t), 0) / total) : 0;
+  $("overallPctText").textContent = overallPct + "%";
+  $("overallFill").style.width = overallPct + "%";
 
-    function openEditModal(id) {
-        const item = db.items.find(i => i.id === id);
-        if(!item) return;
-        document.getElementById('editId').value = item.id;
-        document.getElementById('editItemName').value = item.name;
-        document.getElementById('editItemTotal').value = item.total;
-        document.getElementById('editItemPaid').value = item.paid;
+  let withMoney = all.filter(x => x.amount > 0);
+  let totalAmt = withMoney.reduce((acc, x) => acc + x.amount, 0);
+  let totalPaid = withMoney.reduce((acc, x) => acc + x.paid, 0);
+  let moneyPct = totalAmt ? Math.round((totalPaid / totalAmt) * 100) : 0;
+  $("moneyPctText").textContent = moneyPct + "%";
+  $("moneyFill").style.width = moneyPct + "%";
+  $("moneyDetails").textContent = totalAmt ? `إجمالي المصاريف: ${formatMoney(totalAmt)} — المدفوع: ${formatMoney(totalPaid)} — المتبقي: ${formatMoney(totalAmt - totalPaid)}` : "لم تُسجل مبالغ مالية بعد.";
 
-        const catSelect = document.getElementById('editItemCategory');
-        catSelect.innerHTML = db.categories.map(c => `<option value="${c}" ${c === item.category ? 'selected' : ''}>${c}</option>`).join('');
-        
-        document.getElementById('editModal').style.display = 'flex';
-    }
+  let grouped = {};
+  let allCats = [...new Set([...db.categories, ...all.map(t => t.cat)])].filter(Boolean);
+  allCats.forEach(c => grouped[c] = []);
+  all.forEach(t => {
+    if (!grouped[t.cat]) grouped[t.cat] = [];
+    grouped[t.cat].push(t);
+  });
 
-    function closeEditModal() {
-        document.getElementById('editModal').style.display = 'none';
-    }
+  $("categoriesGrid").innerHTML = Object.entries(grouped).map(([catName, ts]) => {
+    let cp = ts.length ? Math.round(ts.reduce((a, t) => a + itemPct(t), 0) / ts.length) : 0;
+    let am = ts.reduce((a, t) => a + t.amount, 0);
+    let pd = ts.reduce((a, t) => a + t.paid, 0);
+    return `<div class="category-card" onclick="setFilter('${safe(catName)}')">
+      <div class="category-head">
+        <div class="category-title">${safe(catName)}</div>
+        <div class="category-pct">${cp}%</div>
+      </div>
+      <div class="category-submeta">${ts.length} تجهيز${ts.length===1?'':'ات'}${am ? ` · مدفوع ${formatMoney(pd)}` : ''}</div>
+      <div class="progress-track" style="height: 6px;">
+        <div class="progress-fill" style="width: ${cp}%;"></div>
+      </div>
+    </div>`;
+  }).join("") || "<div class='empty-state' style='grid-column:1/-1;'>لا توجد تصنيفات بعد. أضف تجهيزك الأول عبر زر (إضافة تجهيز جديد)!</div>";
 
-    function saveEdit() {
-        const id = parseInt(document.getElementById('editId').value);
-        const name = document.getElementById('editItemName').value.trim();
-        const category = document.getElementById('editItemCategory').value;
-        const total = parseFloat(document.getElementById('editItemTotal').value) || 0;
-        const paid = parseFloat(document.getElementById('editItemPaid').value) || 0;
+  let filterList = ["الكل", ...allCats];
+  $("filterPills").innerHTML = filterList.map(f => `<button class="btn alt" style="flex:none; padding:8px 14px; font-size:12px; ${db.filter===f?'border-color:var(--accent); background:var(--accent-light); color:var(--accent-dark); font-weight:700;':''}" onclick="setFilter('${safe(f)}')">${safe(f)}</button>`).join("");
+  $("filterLabel").textContent = db.filter;
 
-        const item = db.items.find(i => i.id === id);
-        if(item) {
-            item.name = name;
-            item.category = category;
-            item.total = total;
-            item.paid = paid;
-            saveData();
-            closeEditModal();
-        }
-    }
+  let list = db.filter === "الكل" ? all : all.filter(x => x.cat === db.filter);
+  $("tasksContainer").innerHTML = list.length ? list.map(x => {
+    let p = itemPct(x);
+    let statusText = x.amount === 0 ? (x.done ? "مكتمل" : "قيد العمل") : (x.paid >= x.amount ? "مدفوع بالكامل" : x.paid > 0 ? "عربون / دفعة" : "غير مدفوع");
+    let statusClass = x.amount === 0 ? (x.done ? "full" : "none") : (x.paid >= x.amount ? "full" : x.paid > 0 ? "deposit" : "none");
 
-    function render() {
-        const catOpts = db.categories.map(c => `<option value="${c}">${c}</option>`).join('');
-        document.getElementById('itemCategory').innerHTML = catOpts;
+    return `<article class="task-card ${p>=100?'done':''}">
+      <button class="checkbox-btn" onclick="toggleItem('${x.id}')" aria-label="تغيير الحالة"></button>
+      <div class="task-content">
+        <div class="task-title">
+          <span>${safe(x.title)}</span>
+          <span class="status-badge ${statusClass}">${statusText}</span>
+        </div>
+        <div class="task-meta">
+          ${x.date ? `📅 ${x.date} · ` : ""}
+          ${x.note ? safe(x.note) + " · " : ""}
+          نسبة الإنجاز: <b>${p}%</b>
+        </div>
+        ${x.amount ? `<div class="task-money">
+          <div class="money-row"><span>إجمالي القيمة</span><b>${formatMoney(x.amount)}</b></div>
+          <div class="money-row"><span>المدفوع</span><b>${formatMoney(x.paid)}</b></div>
+          <div class="money-row"><span>المتبقي</span><b>${formatMoney(Math.max(0, x.amount - x.paid))}</b></div>
+        </div>` : ""}
+      </div>
+      <span class="cat-badge">${safe(x.cat)}</span>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <button class="icon-btn" style="width:36px; height:36px; font-size:14px; color:var(--accent);" onclick="editItem('${x.id}')" title="تعديل">✏️</button>
+        <button class="icon-btn" style="width:36px; height:36px; font-size:14px; color:#ef4444;" onclick="removeItem('${x.id}')" title="حذف">🗑️</button>
+      </div>
+    </article>`;
+  }).join("") : `<div class='empty-state'>لا توجد تجهيزات ضمن هذا التصنيف حتى الآن 🤍</div>`;
+}
 
-        document.getElementById('categoriesList').innerHTML = db.categories.map(c => `
-            <div class="item-row" style="background:#f8fafc; border-radius:8px; margin-bottom:6px; padding:8px 12px;">
-                <span>${c}</span>
-                <div class="flex" style="gap:4px;">
-                    <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.8rem; width:auto;" onclick="editCategory('${c}')">تعديل</button>
-                    <button class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem; width:auto;" onclick="deleteCategory('${c}')">حذف</button>
-                </div>
-            </div>
-        `).join('');
+function setFilter(f) {
+  db.filter = f;
+  saveDB();
+}
 
-        let totalSum = 0;
-        let paidSum = 0;
-
-        document.getElementById('itemsList').innerHTML = db.items.map(i => {
-            totalSum += i.total;
-            paidSum += i.paid;
-            return `
-                <div class="item-row">
-                    <div>
-                        <strong>${i.name}</strong><br>
-                        <span class="badge">${i.category}</span>
-                        <span style="font-size:0.8rem; color:var(--text-muted); display:block; margin-top:2px;">الإجمالي: ${i.total} ر.س | المدفوع: ${i.paid} ر.س</span>
-                    </div>
-                    <div class="flex" style="gap:4px;">
-                        <button class="btn btn-secondary" style="padding:6px 10px; font-size:0.8rem; width:auto;" onclick="openEditModal(${i.id})">تعديل</button>
-                        <button class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem; width:auto;" onclick="deleteItem(${i.id})">حذف</button>
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        document.getElementById('statTotal').innerText = totalSum + ' ر.س';
-        document.getElementById('statPaid').innerText = paidSum + ' ر.س';
-    }
-
-    window.onload = checkAuth;
+initApp();
 </script>
 </body>
 </html>
