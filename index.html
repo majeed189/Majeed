@@ -3,381 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>زواجنا 💍</title>
+<title>تطبيق زواجنا 💍</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
 
 :root {
-    --bg: #f8f6f2;
+    --bg: #f8fafc;
     --card: #ffffff;
-    --ink: #221f26;
-    --muted: #847d8f;
-    --accent: #9333ea;
-    --accent-light: #f3e8ff;
-    --accent-dark: #7e22ce;
-    --line: #eee9f2;
-    --good: #16a34a;
-    --shadow: 0 10px 30px rgba(34, 31, 38, 0.05);
-    --font-main: 'Cairo', 'Tajawal', sans-serif;
-    --font-title: 'Amiri', serif;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --border: #e2e8f0;
+    --danger: #ef4444;
+    --success: #22c55e;
 }
 
-html.dark {
-    --bg: #121017;
-    --card: #1c1822;
-    --ink: #f5f2f8;
-    --muted: #a39cae;
-    --accent: #a855f7;
-    --accent-light: rgba(168, 85, 247, 0.15);
-    --accent-dark: #c084fc;
-    --line: #2e2838;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 16px; }
 
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-main);
-    transition: background 0.3s, color 0.3s;
-    -webkit-tap-highlight-color: transparent;
-}
-
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; border: none; background: none; }
-
-.app {
-    width: min(940px, 100%);
-    margin: auto;
-    padding: 20px 16px 100px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    background: var(--card);
-    padding: 16px 20px;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-}
-
-.logo-area h1 {
-    margin: 0;
-    font-family: var(--font-title);
-    font-size: 1.6rem;
-    color: var(--accent);
-}
-
-.logo-area p {
-    margin: 4px 0 0;
-    font-size: 0.85rem;
-    color: var(--muted);
-}
-
-.header-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.icon-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: var(--bg);
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--line);
-    transition: 0.2s;
-}
-
-.icon-btn:hover {
-    background: var(--accent-light);
-    color: var(--accent);
-}
+.container { max-width: 600px; margin: 0 auto; padding-bottom: 50px; }
 
 .card {
     background: var(--card);
-    border-radius: 20px;
+    border-radius: 16px;
     padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
 }
 
-.grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-}
+h2 { font-size: 1.25rem; margin-bottom: 16px; color: var(--text); }
 
-.stat-box {
-    background: var(--bg);
-    padding: 16px;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-}
-
-.stat-box span {
-    font-size: 0.85rem;
-    color: var(--muted);
-}
-
-.stat-box h3 {
-    margin: 6px 0 0;
-    font-size: 1.4rem;
-    color: var(--accent);
-}
-
-.btn {
-    background: var(--accent);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: 0.2s;
+input, select {
     width: 100%;
-}
-
-.btn:hover { background: var(--accent-dark); }
-.btn-sec {
-    background: var(--accent-light);
-    color: var(--accent);
-}
-.btn-sec:hover { background: var(--line); }
-
-.btn-danger {
-    background: #fee2e2;
-    color: #dc2626;
-}
-.btn-danger:hover { background: #fecaca; }
-
-input, select, textarea {
-    width: 100%;
-    padding: 10px 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
+    font-size: 1rem;
     margin-bottom: 12px;
     outline: none;
+    background: var(--card);
+    color: var(--text);
 }
 
-input:focus, select:focus {
-    border-color: var(--accent);
+input:focus, select:focus { border-color: var(--primary); }
+
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    width: 100%;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
-.list-item {
+.btn:hover { background: var(--primary-hover); }
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #dc2626; }
+
+.btn-secondary { background: #f1f5f9; color: var(--text); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+.flex { display: flex; gap: 8px; }
+
+.item-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 14px;
-    background: var(--bg);
-    border-radius: 12px;
-    margin-bottom: 8px;
-    border: 1px solid var(--line);
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
 }
+
+.item-row:last-child { border-bottom: none; }
 
 .badge {
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    background: var(--accent-light);
-    color: var(--accent);
-}
-
-.tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-}
-
-.tab {
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    white-space: nowrap;
+    background: #ede9fe;
+    color: var(--primary);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
     font-weight: 600;
 }
 
-.tab.active {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-}
-
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
+.header-flex {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 1000;
+    margin-bottom: 20px;
 }
 
-.modal-content {
-    background: var(--card);
-    width: min(450px, 100%);
-    padding: 24px;
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.flex-row {
-    display: flex;
-    gap: 8px;
+.logout-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
 }
 </style>
 </head>
 <body>
 
-<div class="app" id="app">
+<div class="container">
     <!-- شاشة تسجيل الدخول -->
-    <div id="loginScreen" class="card" style="max-width: 400px; margin: 80px auto; text-align: center;">
-        <h2>تطبيق زواجنا 💍</h2>
-        <p style="color: var(--muted); font-size: 0.9rem;">الرجاء إدخال بيانات الدخول للمتابعة</p>
-        <input type="text" id="loginUser" placeholder="اسم المستخدم (مثلاً: مجهد)">
+    <div id="loginScreen" class="card" style="margin-top: 50px;">
+        <h2 style="text-align: center;">تطبيق زواجنا 💍</h2>
+        <input type="text" id="loginUser" placeholder="اسم المستخدم">
         <input type="password" id="loginPass" placeholder="كلمة المرور">
-        <select id="loginRole" style="margin-bottom: 16px;">
+        <select id="loginRole">
             <option value="عريس">عريس 🤵</option>
             <option value="عروس">عروس 👰</option>
         </select>
         <button class="btn" onclick="handleLogin()">دخول</button>
     </div>
 
-    <!-- التطبيق الرئيسي -->
+    <!-- لوحة التحكم الرئيسية -->
     <div id="mainApp" style="display: none;">
-        <header>
-            <div class="logo-area">
-                <h1 id="welcomeTitle">أهلاً بالعريس</h1>
-                <p id="subUser">مرحباً بك في لوحة تحكم زفافكم</p>
+        <div class="header-flex">
+            <div>
+                <h2 id="welcomeTitle" style="margin-bottom: 4px;">أهلاً بالعريس</h2>
+                <p id="subUser" style="color: var(--text-muted); font-size: 0.85rem;"></p>
             </div>
-            <div class="header-actions">
-                <button class="icon-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
-                <button class="icon-btn" onclick="logout()" title="خروج">🚪</button>
-            </div>
-        </header>
-
-        <!-- التبويبات -->
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('overview')">الرئيسية</button>
-            <button class="tab" onclick="switchTab('categories')">التصنيفات</button>
-            <button class="tab" onclick="switchTab('items')">التجهيزات والمصاريف</button>
+            <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
         </div>
 
-        <!-- محتوى التبويبات -->
-        <div id="tab-overview">
-            <div class="card">
-                <h2>نظرة عامة</h2>
-                <div class="grid-2">
-                    <div class="stat-box">
-                        <span>إجمالي التجهيزات</span>
-                        <h3 id="statTotal">0 ر.س</h3>
-                    </div>
-                    <div class="stat-box">
-                        <span>المبلغ المدفوع (العربون / المصروف)</span>
-                        <h3 id="statPaid" style="color: var(--good);">0 ر.س</h3>
-                    </div>
+        <!-- الملخص -->
+        <div class="card">
+            <h2>الملخص المالي</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center;">
+                <div style="background: #f8fafc; padding: 12px; border-radius: 10px;">
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">إجمالي التجهيزات</span>
+                    <h3 id="statTotal" style="color: var(--primary); margin-top: 4px;">0 ر.س</h3>
+                </div>
+                <div style="background: #f8fafc; padding: 12px; border-radius: 10px;">
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">المبلغ المدفوع</span>
+                    <h3 id="statPaid" style="color: var(--success); margin-top: 4px;">0 ر.س</h3>
                 </div>
             </div>
         </div>
 
-        <div id="tab-categories" style="display: none;">
-            <div class="card">
-                <h2>إدارة التصنيفات</h2>
-                <div class="flex-row">
-                    <input type="text" id="newCatName" placeholder="اسم التصنيف الجديد (مثلاً: قاعات، ضيافة...)">
-                    <button class="btn" style="width: auto;" onclick="addCategory()">إضافة</button>
-                </div>
-                <div id="categoriesList" style="margin-top: 16px;"></div>
+        <!-- إدارة التصنيفات -->
+        <div class="card">
+            <h2>إدارة التصنيفات</h2>
+            <div class="flex">
+                <input type="text" id="newCatName" placeholder="اسم التصنيف الجديد" style="margin-bottom:0;">
+                <button class="btn" style="width: 120px;" onclick="addCategory()">إضافة</button>
             </div>
+            <div id="categoriesList" style="margin-top: 12px;"></div>
         </div>
 
-        <div id="tab-items" style="display: none;">
-            <div class="card">
-                <h2>إضافة تجهيز أو مصروف</h2>
-                <input type="text" id="itemName" placeholder="اسم التجهيز (مثلاً: حجز القاعة)">
-                <select id="itemCategory"></select>
-                <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
-                    <div>
-                        <label style="font-size:0.8rem; color:var(--muted)">المبلغ الإجمالي المتوقع:</label>
-                        <input type="number" id="itemTotal" placeholder="مثلاً: 10000">
-                    </div>
-                    <div>
-                        <label style="font-size:0.8rem; color:var(--muted)">المبلغ المدفوع حالياً (عربون/غيره):</label>
-                        <input type="number" id="itemPaid" placeholder="مثلاً: 2000">
-                    </div>
-                </div>
-                <button class="btn" onclick="addItem()">حفظ التجهيز</button>
+        <!-- إضافة تجهيز -->
+        <div class="card">
+            <h2>إضافة تجهيز أو مصروف</h2>
+            <input type="text" id="itemName" placeholder="اسم التجهيز">
+            <select id="itemCategory"></select>
+            <div class="flex">
+                <input type="number" id="itemTotal" placeholder="المبلغ الإجمالي">
+                <input type="number" id="itemPaid" placeholder="المبلغ المدفوع (عربون)">
             </div>
+            <button class="btn" onclick="addItem()">إضافة للقائمة</button>
+        </div>
 
-            <div class="card">
-                <h2>قائمة التجهيزات والمصاريف</h2>
-                <div id="itemsList"></div>
-            </div>
+        <!-- قائمة التجهيزات -->
+        <div class="card">
+            <h2>قائمة التجهيزات</h2>
+            <div id="itemsList"></div>
         </div>
     </div>
 </div>
 
-<!-- نافذة تعديل التجهيز -->
-<div id="editModal" class="modal" style="display: none;">
-    <div class="modal-content">
-        <h3>تعديل التجهيز</h3>
+<!-- نافذة التعديل -->
+<div id="editModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; padding:16px; z-index:100;">
+    <div class="card" style="width: 100%; max-width: 400px; margin-bottom: 0;">
+        <h2>تعديل التجهيز</h2>
         <input type="hidden" id="editId">
-        <label style="font-size:0.8rem; color:var(--muted)">اسم التجهيز:</label>
-        <input type="text" id="editItemName">
-        <label style="font-size:0.8rem; color:var(--muted)">التصنيف:</label>
+        <input type="text" id="editItemName" placeholder="اسم التجهيز">
         <select id="editItemCategory"></select>
-        <label style="font-size:0.8rem; color:var(--muted)">المبلغ الإجمالي:</label>
-        <input type="number" id="editItemTotal">
-        <label style="font-size:0.8rem; color:var(--muted)">المبلغ المدفوع (تحديث العربون/الدفعات):</label>
-        <input type="number" id="editItemPaid">
-        <div class="flex-row" style="margin-top: 16px;">
-            <button class="btn" onclick="saveEditedItem()">تحديث</button>
-            <button class="btn btn-sec" onclick="closeEditModal()">إلغاء</button>
+        <input type="number" id="editItemTotal" placeholder="المبلغ الإجمالي">
+        <input type="number" id="editItemPaid" placeholder="المبلغ المدفوع">
+        <div class="flex">
+            <button class="btn" onclick="saveEdit()">حفظ التعديلات</button>
+            <button class="btn btn-secondary" onclick="closeEditModal()">إلغاء</button>
         </div>
     </div>
 </div>
 
 <script>
-    let db = JSON.parse(localStorage.getItem('wedding_app_db')) || {
+    let db = JSON.parse(localStorage.getItem('wedding_app_db_v2')) || {
         user: '',
         role: 'عريس',
-        pass: '',
-        categories: ['قاعات', 'ضيافة', 'تجهيزات', 'مصاريف عامة'],
+        categories: ['قاعات', 'ضيافة', 'تجهيزات', 'مصاريف'],
         items: []
     };
 
     function saveData() {
-        localStorage.setItem('wedding_app_db', JSON.stringify(db));
+        localStorage.setItem('wedding_app_db_v2', JSON.stringify(db));
         render();
     }
 
     function handleLogin() {
         const user = document.getElementById('loginUser').value.trim();
-        const pass = document.getElementById('loginPass').value.trim();
         const role = document.getElementById('loginRole').value;
         if(!user) { alert('الرجاء إدخال اسم المستخدم'); return; }
         db.user = user;
-        db.pass = pass;
         db.role = role;
         saveData();
         checkAuth();
@@ -388,7 +223,7 @@ input:focus, select:focus {
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             document.getElementById('welcomeTitle').innerText = db.role === 'عريس' ? 'أهلاً بالعريس' : 'أهلاً بالعروس';
-            document.getElementById('subUser').innerText = `مرحباً بك يا ${db.user} في لوحة تحكم زفافكم`;
+            document.getElementById('subUser').innerText = `مرحباً بك يا ${db.user}`;
             render();
         } else {
             document.getElementById('loginScreen').style.display = 'block';
@@ -402,18 +237,6 @@ input:focus, select:focus {
         checkAuth();
     }
 
-    function toggleTheme() {
-        document.documentElement.classList.toggle('dark');
-    }
-
-    function switchTab(tabName) {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        event.target.classList.add('active');
-        document.getElementById('tab-overview').style.display = tabName === 'overview' ? 'block' : 'none';
-        document.getElementById('tab-categories').style.display = tabName === 'categories' ? 'block' : 'none';
-        document.getElementById('tab-items').style.display = tabName === 'items' ? 'block' : 'none';
-    }
-
     function addCategory() {
         const name = document.getElementById('newCatName').value.trim();
         if(name && !db.categories.includes(name)) {
@@ -424,7 +247,7 @@ input:focus, select:focus {
     }
 
     function deleteCategory(cat) {
-        if(confirm(`هل أنت متأكد من حذف تصنيف "${cat}"؟`)) {
+        if(confirm(`هل تريد حذف تصنيف "${cat}"؟`)) {
             db.categories = db.categories.filter(c => c !== cat);
             saveData();
         }
@@ -435,7 +258,6 @@ input:focus, select:focus {
         if(newName && newName.trim() && !db.categories.includes(newName.trim())) {
             const trimmed = newName.trim();
             db.categories = db.categories.map(c => c === oldName ? trimmed : c);
-            // تحديث التصنيف في العناصر أيضاً
             db.items.forEach(item => {
                 if(item.category === oldName) item.category = trimmed;
             });
@@ -456,7 +278,6 @@ input:focus, select:focus {
         document.getElementById('itemTotal').value = '';
         document.getElementById('itemPaid').value = '';
         saveData();
-        alert('تمت الإضافة بنجاح');
     }
 
     function deleteItem(id) {
@@ -473,10 +294,9 @@ input:focus, select:focus {
         document.getElementById('editItemName').value = item.name;
         document.getElementById('editItemTotal').value = item.total;
         document.getElementById('editItemPaid').value = item.paid;
-        
-        // تعبئة قائمة التصنيفات داخل نافذة التعديل
-        const editCatSelect = document.getElementById('editItemCategory');
-        editCatSelect.innerHTML = db.categories.map(c => `<option value="${c}" ${c === item.category ? 'selected' : ''}>${c}</option>`).join('');
+
+        const catSelect = document.getElementById('editItemCategory');
+        catSelect.innerHTML = db.categories.map(c => `<option value="${c}" ${c === item.category ? 'selected' : ''}>${c}</option>`).join('');
         
         document.getElementById('editModal').style.display = 'flex';
     }
@@ -485,7 +305,7 @@ input:focus, select:focus {
         document.getElementById('editModal').style.display = 'none';
     }
 
-    function saveEditedItem() {
+    function saveEdit() {
         const id = parseInt(document.getElementById('editId').value);
         const name = document.getElementById('editItemName').value.trim();
         const category = document.getElementById('editItemCategory').value;
@@ -504,37 +324,35 @@ input:focus, select:focus {
     }
 
     function render() {
-        // تحديث خيارات التصنيفات
-        const catOptions = db.categories.map(c => `<option value="${c}">${c}</option>`).join('');
-        document.getElementById('itemCategory').innerHTML = catOptions;
+        const catOpts = db.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+        document.getElementById('itemCategory').innerHTML = catOpts;
 
-        // عرض التصنيفات
         document.getElementById('categoriesList').innerHTML = db.categories.map(c => `
-            <div class="list-item">
+            <div class="item-row" style="background:#f8fafc; border-radius:8px; margin-bottom:6px; padding:8px 12px;">
                 <span>${c}</span>
-                <div style="display:flex; gap:6px;">
-                    <button class="btn btn-sec" style="padding:4px 10px; font-size:0.8rem;" onclick="editCategory('${c}')">تعديل</button>
-                    <button class="btn btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="deleteCategory('${c}')">حذف</button>
+                <div class="flex" style="gap:4px;">
+                    <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.8rem; width:auto;" onclick="editCategory('${c}')">تعديل</button>
+                    <button class="btn btn-danger" style="padding:4px 8px; font-size:0.8rem; width:auto;" onclick="deleteCategory('${c}')">حذف</button>
                 </div>
             </div>
         `).join('');
 
-        // عرض العناصر وإجمالياتها
         let totalSum = 0;
         let paidSum = 0;
+
         document.getElementById('itemsList').innerHTML = db.items.map(i => {
             totalSum += i.total;
             paidSum += i.paid;
             return `
-                <div class="list-item">
+                <div class="item-row">
                     <div>
                         <strong>${i.name}</strong><br>
                         <span class="badge">${i.category}</span>
-                        <span style="font-size:0.8rem; color:var(--muted)">الإجمالي: ${i.total} ر.س | المدفوع: ${i.paid} ر.س</span>
+                        <span style="font-size:0.8rem; color:var(--text-muted); display:block; margin-top:2px;">الإجمالي: ${i.total} ر.س | المدفوع: ${i.paid} ر.س</span>
                     </div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="btn btn-sec" style="padding:6px 12px; font-size:0.8rem;" onclick="openEditModal(${i.id})">تعديل</button>
-                        <button class="btn btn-danger" style="padding:6px 12px; font-size:0.8rem;" onclick="deleteItem(${i.id})">حذف</button>
+                    <div class="flex" style="gap:4px;">
+                        <button class="btn btn-secondary" style="padding:6px 10px; font-size:0.8rem; width:auto;" onclick="openEditModal(${i.id})">تعديل</button>
+                        <button class="btn btn-danger" style="padding:6px 10px; font-size:0.8rem; width:auto;" onclick="deleteItem(${i.id})">حذف</button>
                     </div>
                 </div>
             `;
